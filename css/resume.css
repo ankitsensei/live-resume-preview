@@ -563,6 +563,14 @@ a.contact__item:hover {
   color: var(--line-strong);
 }
 
+.entry__stack {
+  margin-top: 0.4rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
 .entry__date {
   flex: none;
   padding-top: 0.2rem;
@@ -915,6 +923,11 @@ a.contact__item:hover {
 
   .tech {
     margin-top: 0.35rem;
+    font-size: 8.3pt;
+  }
+
+  .entry__stack {
+    margin-top: 0.15rem;
     font-size: 8.3pt;
   }
 
