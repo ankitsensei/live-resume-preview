@@ -3,8 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Software Developer" />
-    <title>Ankit — Web Developer</title>
+    <meta
+      name="description"
+      content="Résumé of Ankit Bhagat, a Frontend Developer building responsive web applications with React, Next.js, TypeScript, and Node.js."
+    />
+    <title>Ankit Bhagat — Frontend Developer</title>
+    <link rel="canonical" href="https://ankitbhagat.site/" />
 
     <!-- Resolve theme before paint (no flash). Choice is system|light|dark;
          "system" follows the OS preference. data-theme drives colours,
@@ -45,7 +49,12 @@
       href="/icons/apple-touch-icon.png"
     />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/images/profile.png" as="image" />
+    <link
+      rel="preload"
+      href="/images/avatar-160.webp"
+      as="image"
+      type="image/webp"
+    />
     <link rel="preload" href="/files/ankit-resume.pdf" as="fetch" crossorigin />
 
     <!-- Typefaces: Fraunces (display serif wordmark) + Hanken Grotesk (UI). -->
@@ -57,24 +66,43 @@
     />
 
     <!-- OpenGraph tags -->
-    <meta name="og:title" content="Ankit — Web Developer" />
-    <meta property="og:title" content="Ankit — Web Developer" />
+    <meta property="og:title" content="Ankit Bhagat — Frontend Developer" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en" />
-    <meta property="og:description" content="Web Developer" />
-    <meta property="og:site_name" content="Ankit" />
     <meta
-      property="og:url"
-      content="https://ankitbhagat.site/"
+      property="og:description"
+      content="Résumé of Ankit Bhagat, a Frontend Developer building responsive web applications with React, Next.js, TypeScript, and Node.js."
     />
-    <meta property="og:image" content="./images/profile.jpg" />
+    <meta property="og:site_name" content="Ankit Bhagat" />
+    <meta property="og:url" content="https://ankitbhagat.site/" />
+    <meta
+      property="og:image"
+      content="https://ankitbhagat.site/images/og-image.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Ankit Bhagat — Frontend Developer résumé preview"
+    />
 
     <!-- Twitter tags -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@webdevankit" />
-    <meta name="twitter:title" content="Ankit — Web Developer" />
-    <meta name="twitter:description" content="Web Developer" />
-    <meta name="twitter:image" content="./images/profile.jpg" />
+    <meta name="twitter:title" content="Ankit Bhagat — Frontend Developer" />
+    <meta
+      name="twitter:description"
+      content="Résumé of Ankit Bhagat, a Frontend Developer building responsive web applications with React, Next.js, TypeScript, and Node.js."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ankitbhagat.site/images/og-image.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Ankit Bhagat — Frontend Developer résumé preview"
+    />
 
     <meta name="theme-color" content="#ffffff" />
 
@@ -96,7 +124,15 @@
           aria-label="Home"
         >
           <span class="brand__avatar">
-            <img src="/images/profile.jpg" alt="Ankit" width="40" height="40" />
+            <picture>
+              <source srcset="/images/avatar-160.webp" type="image/webp" />
+              <img
+                src="/images/avatar-160.jpg"
+                alt=""
+                width="40"
+                height="40"
+              />
+            </picture>
           </span>
           <span class="brand__text">
             <span class="brand__name">Ankit</span>

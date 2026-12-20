@@ -166,6 +166,11 @@ header {
   transform: scale(1.06) rotate(-2deg);
   box-shadow: 0 0 0 1px var(--accent);
 }
+.brand__avatar picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .brand__avatar img {
   display: block;
   width: 100%;
