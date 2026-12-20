@@ -33,14 +33,15 @@
 \lineskiplimit=-10pt
 \renewcommand{\arraystretch}{1.08}
 \makeatletter
-\renewcommand{\normalsize}{\@setfontsize\normalsize{10.1}{12}}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{10.163}{12}}
 \makeatother
 \hyphenpenalty=10000 \exhyphenpenalty=10000
+\AtBeginEnvironment{itemize}{\raggedright}
 \tolerance=10000
 
 % ---------- Section Formatting ----------
 \titleformat{\section}
-    {\large\bfseries}
+    {\fontsize{12.045}{14}\bfseries}
     {}
     {0em}
     {}
@@ -66,16 +67,16 @@
 % #1 title  #2 date  #3 left sub-line  #4 right sub-line
 \newcommand{\resumeEntry}[4]{%
     \par\noindent
-    {\fontsize{12}{14}\selectfont\hspace{1.5pt}#1 \hfill {\fontsize{10.9}{13}\selectfont \raisebox{1.5pt}{#2}}\par}%
-    \noindent{\fontsize{10.9}{13.7}\selectfont\hspace{1.5pt}#3 \hfill \raisebox{1.5pt}{#4}\par}%
+    {\fontsize{12.045}{14}\selectfont\hspace{1.5pt}#1 \hfill {\fontsize{10.9158}{13}\selectfont \raisebox{1.5pt}{#2}}\par}%
+    \noindent{\fontsize{10.9158}{13.7}\selectfont\hspace{1.5pt}#3 \hfill \raisebox{1.5pt}{#4}\par}%
 }
 
 % #1 project title  #2 date  #3 role  #4 optional tagline
 \newcommand{\resumeProject}[4]{%
     \par\noindent
-    {\fontsize{12}{14}\selectfont\hspace{1.5pt}#1 \hfill {\fontsize{10.9}{13}\selectfont \raisebox{1.5pt}{#2}}\par}%
-    \noindent{\fontsize{10.9}{13.7}\selectfont #3\par}%
-    \ifx\relax#4\relax\else\noindent{\fontsize{10.1}{12}\selectfont\hspace{1.5pt}#4\par}\fi
+    {\fontsize{12.045}{14}\selectfont\hspace{1.5pt}#1 \hfill {\fontsize{10.9158}{13}\selectfont \raisebox{1.5pt}{#2}}\par}%
+    \noindent{\fontsize{10.9158}{13.7}\selectfont\hspace{1.5pt}#3\par}%
+    \ifx\relax#4\relax\else\noindent{\fontsize{10.163}{12}\selectfont\hspace{1.5pt}#4\par}\fi
 }
 
 % =========================================================
@@ -86,9 +87,9 @@
 
 % ---------- Header ----------
 {\centering
-    {\fontsize{25.5}{30}\selectfont \textsc{Ankit Bhagat}\par}
-    {\fontsize{10.9}{16.3}\selectfont \textit{Frontend Developer | React Developer}\par}
-    {\fontsize{10.1}{14.6}\selectfont\hspace*{16.4pt}
+    {\fontsize{25.5956}{30}\selectfont A{\fontsize{18.0675}{18}\selectfont NKIT} {\fontsize{25.5956}{30}\selectfont B{\fontsize{18.0675}{18}\selectfont HAGAT}}\par}
+    {\fontsize{10.9158}{16.3}\selectfont \textit{Frontend Developer | React Developer}\par}
+    {\fontsize{10.163}{14.6}\selectfont\hspace*{16.4pt}
         \smash{\faEnvelope}\ \href{mailto:ankitbhagat.dev@gmail.com}{ankitbhagat.dev@gmail.com}
         \smash{\faGithub}\ \href{https://github.com/ankitsensei}{GitHub}
         \smash{\faTwitter}\ \href{https://x.com/webdevankit}{X (Twitter)}
@@ -100,18 +101,18 @@
 % ---------- Summary ----------
 \section{PROFESSIONAL SUMMARY}
 
-{\fontsize{10.1}{12.5}\selectfont Full-Stack Developer skilled in \textbf{React}, \textbf{Next.js}, \textbf{TypeScript}, \textbf{Node.js}, \textbf{Express}, \textbf{PostgreSQL}, and \textbf{MongoDB}. Experienced in building \textbf{REST APIs}, authentication systems, real-time applications, and responsive web interfaces through hands-on projects. Strong interest in backend development, database design, and building scalable, production-ready web applications.\par}
+{\raggedright\fontsize{10.163}{12.5}\selectfont Full-Stack Developer skilled in \textbf{React}, \textbf{Next.js}, \textbf{TypeScript}, \textbf{Node.js}, \textbf{Express}, \textbf{PostgreSQL}, and \textbf{MongoDB}. Experienced in building \textbf{REST APIs}, authentication systems, real-time applications, and responsive web interfaces through hands-on projects. Strong interest in backend development, database design, and building scalable, production-ready web applications.\par}
 
 % ---------- Experience ----------
 \section{WORK EXPERIENCE}
 
 \resumeEntry
-    {\textbf{Web Developer} | Contract}
+    {\textbf{Web Developer}\ \ |\ \ Contract}
     {Jun 2025 - Jul 2025}
     {\textit{ClassyPictures}}
     {\textit{Hybrid} \textperiodcentered\ \textit{Chakradharpur, Jharkhand}}
 
-\begin{itemize}
+\begin{itemize}[rightmargin=15pt]
     \item Developed a \textbf{photography portfolio website} using \textbf{React.js}, \textbf{Tailwind CSS}, and Supabase, attracting over 100 weekly visits while effectively managing booking data.
     \item Implemented online shoot booking and GSAP animations, resulting in a \textbf{40\% reduction} in manual communication and \textbf{enhanced user engagement}.
 \end{itemize}
@@ -120,12 +121,12 @@
 
 \vspace{5.1pt}
 \resumeEntry
-    {\textbf{Frontend Developer} | Contract}
+    {\textbf{Frontend Developer}\ \ |\ \ Contract}
     {}
     {\textit{Hack United}}
     {}
 
-\begin{itemize}
+\begin{itemize}[rightmargin=10pt]
     \item Developed a \textbf{responsive hackathon website} for a non-profit organization using \textbf{React.js} and \textbf{Tailwind CSS}, accommodating over 200 participant visits across devices.
     \item Designed reusable components and implemented GSAP animations, decreasing development time by approximately 30\% while enhancing page load speed.
 \end{itemize}
@@ -136,7 +137,7 @@
 \section{PROJECTS}
 
 \resumeProject
-    {\textbf{HabitStreaks} | \href{https://github.com/ankitsensei/HabitStreaks}{\smash{\faGithub}\ Github} \href{https://habit-streaks-k22x.vercel.app/}{\smash{\faGlobe}\ Website}}
+    {\textbf{HabitStreaks}\ \ |\ \ \href{https://github.com/ankitsensei/HabitStreaks}{\smash{\faGithub}\ Github}\ \href{https://habit-streaks-k22x.vercel.app/}{\smash{\faGlobe}\ Website}}
     {Oct 2026 - Nov 2026}
     {\textit{PERN Stack Dev}}
     {}
@@ -152,7 +153,7 @@
 
 \vspace{5.1pt}
 \resumeProject
-    {\textbf{GMeet} | \href{https://github.com/ankitsensei/gmeet}{\smash{\faGithub}\ Github} \href{https://gmeet-three.vercel.app/}{\smash{\faGlobe}\ Website}}
+    {\textbf{GMeet}\ \ |\ \ \href{https://github.com/ankitsensei/gmeet}{\smash{\faGithub}\ Github}\ \href{https://gmeet-three.vercel.app/}{\smash{\faGlobe}\ Website}}
     {Sep 2026 - Sep 2026}
     {\textit{Full Stack Web Developer}}
     {Video Conferencing App --- Next.js, ZegoCloud, MongoDB}
@@ -169,7 +170,7 @@
 
 \vspace{5.1pt}
 \resumeProject
-    {\textbf{graphite} | \href{https://github.com/ankitsensei/graphite}{\smash{\faGithub}\ Github} \href{https://graphite-five-plum.vercel.app/}{\smash{\faGlobe}\ Website}}
+    {\textbf{graphite}\ \ |\ \ \href{https://github.com/ankitsensei/graphite}{\smash{\faGithub}\ Github}\ \href{https://graphite-five-plum.vercel.app/}{\smash{\faGlobe}\ Website}}
     {Jul 2026 - Aug 2026}
     {\textit{Frontend Developer}}
     {Video Conferencing App --- Next.js, ZegoCloud, MongoDB}
@@ -200,7 +201,7 @@ Tools \& Platforms : & Git, GitHub, Postman, Linux, Docker \\
 \section{EDUCATION}
 
 \resumeEntry
-    {\textbf{Jharkhand Rai University --- Ranchi} | Ranchi, Jharkhand}
+    {\textbf{Jharkhand Rai University --- Ranchi}\ \ |\ \ Ranchi, Jharkhand}
     {Sep 2024 - Sep 2028}
     {\textit{B.Tech in Computer Science and Engineering}}
     {\textit{CGPA : 8.5}}
