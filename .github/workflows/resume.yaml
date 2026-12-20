@@ -15,14 +15,33 @@ jobs:
       uses: actions/checkout@v4
 
     - name: Download PDF
+      env:
+        OVERLEAF_PDF_URL: ${{ secrets.OVERLEAF_PDF_URL }}
+        OVERLEAF_COOKIE: ${{ secrets.OVERLEAF_COOKIE }}
       run: |
-        url="https://www.overleaf.com/download/project/66a8da01648a5fc8f0cfc6ce/build/19e94c9d876-58e7a2ab7f3ccbbc/output/output.pdf?compileGroup=standard&clsiserverid=clsi-pre-emp-c3-c-f-zknf"
-        output_file="latest.pdf"
-        cookie="overleaf_session2=s:j2PoCTdU-VfMtXK4v5HTojBr2MwI47-L.E+YV+nnp5dU6b6jKU0zFyjk8pdpjAg/P/Hzj4ngd5bI"
+        set -euo pipefail
 
-        # Attempt to download the PDF
-        if ! curl -L -H 'Cookie: $cookie' -o $output_file $url; then
-          echo "Failed to download the PDF from $url"
+        if [ -z "$OVERLEAF_PDF_URL" ]; then
+          echo "::error::OVERLEAF_PDF_URL repository secret is not configured."
+          exit 1
+        fi
+
+        curl_args=(
+          --fail
+          --location
+          --silent
+          --show-error
+          --output latest.pdf
+          "$OVERLEAF_PDF_URL"
+        )
+        if [ -n "$OVERLEAF_COOKIE" ]; then
+          curl_args+=(-H "Cookie: $OVERLEAF_COOKIE")
+        fi
+
+        curl "${curl_args[@]}"
+
+        if ! head -c 5 latest.pdf | grep -q '^%PDF-'; then
+          echo "::error::Overleaf did not return a PDF. Check the repository secrets."
           exit 1
         fi
 
