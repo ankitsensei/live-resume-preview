@@ -2,7 +2,7 @@
 
 An HTML-first résumé for Ankit Bhagat, with a one-click PDF download. The page is fully static and has no build step, runtime framework, or third-party requests.
 
-![Ankit Bhagat résumé preview](images/og-image.jpg)
+![Ankit Bhagat résumé preview](images/og-image-full-stack.jpg)
 
 ## Features
 
@@ -22,7 +22,7 @@ css/resume.css              # Theme tokens, responsive layout, and print styles
 js/theme.js                 # Pre-paint theme selection and toggle behaviour
 fonts/                      # Self-hosted Fraunces + Hanken Grotesk (with OFL licences)
 images/avatar-160.{webp,jpg}# Header portrait (160 × 160)
-images/og-image.jpg         # 1200 × 630 social preview card
+images/og-image-full-stack.jpg # 1200 × 630 social preview card
 icons/                      # Favicons and web manifest icons
 files/ankit-resume.pdf      # Downloadable PDF résumé
 files/ankit-resume.tex      # LaTeX source for the PDF
@@ -48,7 +48,7 @@ Open `http://localhost:8000`. Use a local server rather than opening `index.html
 
 - **Website content:** edit `index.html`. The visual system lives at the top of `css/resume.css` (`--paper`, `--ink`, `--accent`, fonts, spacing, and theme values).
 - **Downloadable PDF:** replace `files/ankit-resume.pdf` with a newly compiled PDF and keep it in sync with the HTML. The LaTeX source is `files/ankit-resume.tex`.
-- **Avatar or social card:** replace `images/avatar-160.webp` + `.jpg` (160 × 160) or `images/og-image.jpg` (1200 × 630). Update the metadata URLs if the production domain changes.
+- **Avatar or social card:** replace `images/avatar-160.webp` + `.jpg` (160 × 160) or `images/og-image-full-stack.jpg` (1200 × 630). Update the metadata URLs if the production domain changes.
 - **Fonts:** font files are cached as immutable. If you replace a font, give it a new filename (or update the cache rule in `vercel.json`).
 
 ### Automated PDF updates
