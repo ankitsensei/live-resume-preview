@@ -10,25 +10,9 @@
     <title>Ankit Bhagat — Frontend Developer</title>
     <link rel="canonical" href="https://ankitbhagat.site/" />
 
-    <!-- Resolve theme before paint (no flash). Choice is system|light|dark;
-         "system" follows the OS preference. data-theme drives colours,
-         data-theme-choice drives which toggle icon shows. -->
-    <script>
-      (function () {
-        try {
-          var r = document.documentElement;
-          var choice = localStorage.getItem("theme") || "system";
-          var resolved =
-            choice === "system"
-              ? matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light"
-              : choice;
-          r.dataset.theme = resolved;
-          r.dataset.themeChoice = choice;
-        } catch (e) {}
-      })();
-    </script>
+    <meta name="theme-color" content="#f3f0ea" />
+    <!-- Sets the saved colour theme before first paint to avoid a flash. -->
+    <script src="/js/theme.js"></script>
 
     <link rel="icon" href="/icons/favicon.ico" sizes="any" />
     <link
@@ -49,21 +33,28 @@
       href="/icons/apple-touch-icon.png"
     />
     <link rel="manifest" href="/site.webmanifest" />
+
+    <link
+      rel="preload"
+      href="/fonts/fraunces-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/hanken-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link
       rel="preload"
       href="/images/avatar-160.webp"
       as="image"
       type="image/webp"
     />
-    <link rel="preload" href="/files/ankit-resume.pdf" as="fetch" crossorigin />
-
-    <!-- Typefaces: Fraunces (display serif wordmark) + Hanken Grotesk (UI). -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="/css/resume.css" />
 
     <!-- OpenGraph tags -->
     <meta property="og:title" content="Ankit Bhagat — Frontend Developer" />
@@ -103,26 +94,69 @@
       name="twitter:image:alt"
       content="Ankit Bhagat — Frontend Developer résumé preview"
     />
-
-    <meta name="theme-color" content="#ffffff" />
-
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/pdfjs-dist@6.0.227/web/pdf_viewer.css"
-    />
-    <link rel="stylesheet" href="/css/viewer.css" />
   </head>
 
-  <body>
-    <!-- Header is fixed to the top, outside the scroll container, so it stays
-         pinned and is never dragged when the page scrolls or zooms. -->
-    <header>
-      <div class="header__inner">
-        <a
-          class="brand"
-          href="https://ankitbhagat.site/"
-          aria-label="Home"
-        >
+  <body id="top">
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3.5 7 8.5 6 8.5-6" />
+      </symbol>
+      <symbol id="icon-github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+        />
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M18.9 2H22l-7.3 8.3L23 22h-6.8l-5.3-6.9L4.8 22H1.7l7.8-8.9L1 2h7l4.8 6.3L18.9 2Zm-1.1 18h1.7L7.2 3.8H5.4L17.8 20Z"
+        />
+      </symbol>
+      <symbol id="icon-linkedin" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"
+        />
+      </symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+      </symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14" />
+      </symbol>
+      <symbol id="icon-system" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <path d="M8 21h8M12 17v4" />
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+        />
+      </symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+        <path d="M12 19V5m0 0-6 6m6-6 6 6" />
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#resume">Skip to résumé</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#top" aria-label="Ankit Bhagat — back to top">
           <span class="brand__avatar">
             <picture>
               <source srcset="/images/avatar-160.webp" type="image/webp" />
@@ -135,8 +169,8 @@
             </picture>
           </span>
           <span class="brand__text">
-            <span class="brand__name">Ankit</span>
-            <span class="brand__role">Web&nbsp;Developer</span>
+            <span class="brand__name">Ankit Bhagat</span>
+            <span class="brand__role">Frontend Developer</span>
           </span>
         </a>
 
@@ -144,83 +178,492 @@
           <button
             class="icon-btn theme-toggle"
             type="button"
-            aria-label="Colour theme"
-            title="Theme"
+            aria-label="Colour theme: system. Switch to light."
+            title="Theme: system"
           >
-            <svg
-              class="icon-system"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="2" y="3" width="20" height="14" rx="2" />
-              <path d="M8 21h8M12 17v4" />
+            <svg class="icon icon-system" aria-hidden="true">
+              <use href="#icon-system" />
             </svg>
-            <svg
-              class="icon-moon"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            <svg class="icon icon-moon" aria-hidden="true">
+              <use href="#icon-moon" />
             </svg>
-            <svg
-              class="icon-sun"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-              />
+            <svg class="icon icon-sun" aria-hidden="true">
+              <use href="#icon-sun" />
             </svg>
           </button>
 
           <a
-            class="icon-btn"
+            class="btn download-btn"
             href="/files/ankit-resume.pdf"
-            download="ankit-resume.pdf"
-            title="Download résumé"
-            aria-label="Download résumé"
+            download="ankit-bhagat-resume.pdf"
+            aria-label="Download résumé as PDF"
+            title="Download résumé (PDF)"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 3v13m0 0l4-4.375M12 16l-4-4.375M15 21H9c-2.828 0-4.243 0-5.121-.879C3 19.243 3 17.828 3 15m18 0c0 2.828 0 4.243-.879 5.121c-.3.3-.662.498-1.121.628"
-              />
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download" />
             </svg>
+            <span class="download-btn__label">Download PDF</span>
           </a>
         </div>
       </div>
     </header>
 
-    <div id="viewerContainer">
-      <div id="viewer" class="pdfViewer"></div>
-    </div>
+    <main id="resume" class="sheet" tabindex="-1">
+      <article class="resume" aria-labelledby="resume-name">
+        <header class="resume__header">
+          <p class="eyebrow">Résumé</p>
+          <h1 id="resume-name">Ankit Bhagat</h1>
+          <p class="resume__role">
+            Frontend Developer <span aria-hidden="true">·</span> React Developer
+          </p>
 
-    <script type="module" src="/js/viewer.mjs"></script>
+          <nav class="contact" aria-label="Contact and profiles">
+            <a class="contact__item" href="mailto:ankitbhagat.dev@gmail.com">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-mail" />
+              </svg>
+              ankitbhagat.dev@gmail.com
+            </a>
+            <a
+              class="contact__item"
+              href="https://github.com/ankitsensei"
+              rel="me"
+            >
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-github" />
+              </svg>
+              GitHub
+            </a>
+            <a class="contact__item" href="https://x.com/webdevankit" rel="me">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-x" />
+              </svg>
+              X (Twitter)
+            </a>
+            <a
+              class="contact__item"
+              href="https://www.linkedin.com/in/ankit-bhagat-139276241/"
+              rel="me"
+            >
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-linkedin" />
+              </svg>
+              LinkedIn
+            </a>
+            <a
+              class="contact__item"
+              href="https://ankitbhagat-portfolio.vercel.app/"
+            >
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-globe" />
+              </svg>
+              Website
+            </a>
+            <span class="contact__item contact__item--static">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-pin" />
+              </svg>
+              Ranchi, India
+            </span>
+          </nav>
+        </header>
+
+        <section class="resume-section" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Professional Summary</h2>
+          <p class="summary">
+            Full-Stack Developer skilled in <strong>React</strong>,
+            <strong>Next.js</strong>, <strong>TypeScript</strong>,
+            <strong>Node.js</strong>, <strong>Express</strong>,
+            <strong>PostgreSQL</strong>, and <strong>MongoDB</strong>.
+            Experienced in building <strong>REST APIs</strong>, authentication
+            systems, real-time applications, and responsive web interfaces
+            through hands-on projects. Strong interest in backend development,
+            database design, and building scalable, production-ready web
+            applications.
+          </p>
+        </section>
+
+        <section class="resume-section" aria-labelledby="experience-heading">
+          <h2 id="experience-heading">Work Experience</h2>
+
+          <div class="entries">
+            <article class="entry">
+              <header class="entry__header">
+                <div class="entry__title-group">
+                  <h3 class="entry__title">
+                    Web Developer
+                    <span class="entry__type">Contract</span>
+                  </h3>
+                  <p class="entry__org">
+                    <span class="entry__org-name">ClassyPictures</span>
+                    <span class="entry__sep" aria-hidden="true">·</span>
+                    <span>Hybrid</span>
+                    <span class="entry__sep" aria-hidden="true">·</span>
+                    <span>Chakradharpur, Jharkhand</span>
+                  </p>
+                </div>
+                <p class="entry__date">
+                  <time datetime="2025-06">Jun 2025</time> –
+                  <time datetime="2025-07">Jul 2025</time>
+                </p>
+              </header>
+
+              <ul>
+                <li>
+                  Developed a <strong>photography portfolio website</strong>
+                  using <strong>React.js</strong>,
+                  <strong>Tailwind CSS</strong>, and <strong>Supabase</strong>,
+                  attracting over 100 weekly visits while effectively managing
+                  booking data.
+                </li>
+                <li>
+                  Implemented online shoot booking and GSAP animations,
+                  resulting in a <strong>40% reduction</strong> in manual
+                  communication and <strong>enhanced user engagement</strong>.
+                </li>
+              </ul>
+
+              <p class="tech">
+                <span class="tech__label">Technologies / Skills Used:</span>
+                React, Tailwind CSS, Typescript, Javascript, GSAP, Supabase
+              </p>
+            </article>
+
+            <article class="entry">
+              <header class="entry__header">
+                <div class="entry__title-group">
+                  <h3 class="entry__title">
+                    Frontend Developer
+                    <span class="entry__type">Contract</span>
+                  </h3>
+                  <p class="entry__org">
+                    <span class="entry__org-name">Hack United</span>
+                  </p>
+                </div>
+              </header>
+
+              <ul>
+                <li>
+                  Developed a <strong>responsive hackathon website</strong> for
+                  a non-profit organization using <strong>React.js</strong> and
+                  <strong>Tailwind CSS</strong>, accommodating over 200
+                  participant visits across devices.
+                </li>
+                <li>
+                  Designed reusable components and implemented GSAP animations,
+                  decreasing development time by approximately
+                  <strong>30%</strong> while enhancing page load speed.
+                </li>
+              </ul>
+
+              <p class="tech">
+                <span class="tech__label">Technologies / Skills Used:</span>
+                React, Tailwind CSS, Typescript, Javascript, GSAP
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="resume-section" aria-labelledby="projects-heading">
+          <h2 id="projects-heading">Projects</h2>
+
+          <div class="entries">
+            <article class="entry">
+              <header class="entry__header">
+                <div class="entry__title-group">
+                  <h3 class="entry__title">
+                    HabitStreaks
+                    <span class="entry__links">
+                      <a
+                        class="mini-link"
+                        href="https://github.com/ankitsensei/HabitStreaks"
+                        aria-label="HabitStreaks source code on GitHub"
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-github" />
+                        </svg>
+                        GitHub
+                      </a>
+                      <a
+                        class="mini-link"
+                        href="https://habit-streaks-k22x.vercel.app/"
+                        aria-label="HabitStreaks live website"
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-globe" />
+                        </svg>
+                        Website
+                      </a>
+                    </span>
+                  </h3>
+                  <p class="entry__org">
+                    <span class="entry__org-name">PERN Stack Dev</span>
+                  </p>
+                </div>
+                <p class="entry__date">
+                  <time datetime="2026-10">Oct 2026</time> –
+                  <time datetime="2026-11">Nov 2026</time>
+                </p>
+              </header>
+
+              <ul>
+                <li>
+                  <strong>Production-Ready Platform:</strong> Actively used by
+                  real users, featuring GitHub-style contribution graphs and
+                  <strong>12-month habit heatmaps</strong>.
+                </li>
+                <li>
+                  <strong>High Performance:</strong> Intelligent caching,
+                  on-demand data fetching, and optimized mobile-first UI.
+                </li>
+                <li>
+                  <strong>Secure Authentication:</strong> Google sign-in via
+                  Auth0, email + OTP verification, and JWT-based sessions.
+                </li>
+                <li>
+                  <strong>Scalability:</strong> Reliable architecture designed
+                  to support <strong>thousands of concurrent users</strong>.
+                </li>
+              </ul>
+
+              <p class="tech">
+                <span class="tech__label">Technologies / Tools Used:</span>
+                React, Node.js, Express, Tailwind CSS, Postgresql
+              </p>
+            </article>
+
+            <article class="entry">
+              <header class="entry__header">
+                <div class="entry__title-group">
+                  <h3 class="entry__title">
+                    GMeet
+                    <span class="entry__links">
+                      <a
+                        class="mini-link"
+                        href="https://github.com/ankitsensei/gmeet"
+                        aria-label="GMeet source code on GitHub"
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-github" />
+                        </svg>
+                        GitHub
+                      </a>
+                      <a
+                        class="mini-link"
+                        href="https://gmeet-three.vercel.app/"
+                        aria-label="GMeet live website"
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-globe" />
+                        </svg>
+                        Website
+                      </a>
+                    </span>
+                  </h3>
+                  <p class="entry__org">
+                    <span class="entry__org-name"
+                      >Full Stack Web Developer</span
+                    >
+                    <span class="entry__sep" aria-hidden="true">·</span>
+                    <span
+                      >Video Conferencing App — Next.js, ZegoCloud,
+                      MongoDB</span
+                    >
+                  </p>
+                </div>
+                <p class="entry__date">
+                  <time datetime="2026-09">Sep 2026</time> –
+                  <time datetime="2026-09">Sep 2026</time>
+                </p>
+              </header>
+
+              <ul>
+                <li>
+                  Built a <strong>Google Meet-style video conferencing
+                  platform</strong> using <strong>Next.js, ZegoCloud, and
+                  MongoDB</strong>, supporting real-time group meetings.
+                </li>
+                <li>
+                  Implemented <strong>2 OAuth providers (Google &amp;
+                  GitHub)</strong> with protected routes and authentication
+                  middleware.
+                </li>
+                <li>
+                  Developed <strong>2 meeting flows</strong> — instant meeting
+                  creation with unique room links and join-by-code/URL
+                  functionality.
+                </li>
+                <li>
+                  Integrated <strong>4+ real-time conferencing
+                  capabilities</strong>, including group video, screen sharing,
+                  and audio/video controls using ZegoCloud.
+                </li>
+                <li>
+                  Added <strong>responsive dark/light themes</strong> with
+                  system preference detection across the application.
+                </li>
+              </ul>
+
+              <p class="tech">
+                <span class="tech__label">Technologies / Tools Used:</span>
+                Nextjs, TypeScript, MongoDB, ZegoCloud
+              </p>
+            </article>
+
+            <article class="entry">
+              <header class="entry__header">
+                <div class="entry__title-group">
+                  <h3 class="entry__title">
+                    graphite
+                    <span class="entry__links">
+                      <a
+                        class="mini-link"
+                        href="https://github.com/ankitsensei/graphite"
+                        aria-label="graphite source code on GitHub"
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-github" />
+                        </svg>
+                        GitHub
+                      </a>
+                      <a
+                        class="mini-link"
+                        href="https://graphite-five-plum.vercel.app/"
+                        aria-label="graphite live website"
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="#icon-globe" />
+                        </svg>
+                        Website
+                      </a>
+                    </span>
+                  </h3>
+                  <p class="entry__org">
+                    <span class="entry__org-name">Frontend Developer</span>
+                    <span class="entry__sep" aria-hidden="true">·</span>
+                    <span
+                      >Video Conferencing App — Next.js, ZegoCloud,
+                      MongoDB</span
+                    >
+                  </p>
+                </div>
+                <p class="entry__date">
+                  <time datetime="2026-07">Jul 2026</time> –
+                  <time datetime="2026-08">Aug 2026</time>
+                </p>
+              </header>
+
+              <ul>
+                <li>
+                  Built a <strong>Google Meet-style video conferencing
+                  platform</strong> using <strong>3 core technologies</strong>:
+                  Next.js, ZegoCloud, and MongoDB.
+                </li>
+                <li>
+                  Implemented <strong>2 OAuth providers (Google &amp;
+                  GitHub)</strong> with protected routes and authentication
+                  middleware.
+                </li>
+                <li>
+                  Developed <strong>2 meeting workflows</strong>: instant
+                  meeting creation with unique room links and join-by-code/URL
+                  functionality.
+                </li>
+                <li>
+                  Integrated <strong>4+ real-time meeting features</strong>,
+                  including group video calls, screen sharing, and audio/video
+                  controls using ZegoCloud.
+                </li>
+                <li>
+                  Added <strong>2 responsive UI themes (dark/light)</strong>
+                  with automatic system preference detection.
+                </li>
+              </ul>
+
+              <p class="tech">
+                <span class="tech__label">Technologies / Tools Used:</span>
+                React, Tailwind CSS, TypeScript, dnd-kit, shiki, tiptap
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="resume-section" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Skills</h2>
+          <dl class="skills">
+            <div class="skills__row">
+              <dt>Databases</dt>
+              <dd>MongoDB, MySQL, Supabase, Firebase, PostgreSQL</dd>
+            </div>
+            <div class="skills__row">
+              <dt>Frameworks &amp; Libraries</dt>
+              <dd>React, Tailwind CSS, Node.js, Express, Next.js</dd>
+            </div>
+            <div class="skills__row">
+              <dt>Languages</dt>
+              <dd>English, Hindi</dd>
+            </div>
+            <div class="skills__row">
+              <dt>Programming Languages</dt>
+              <dd>JavaScript, TypeScript, Python, C, C++, Rust</dd>
+            </div>
+            <div class="skills__row">
+              <dt>Soft Skills</dt>
+              <dd>
+                Leadership, Teamwork, Problem Solving, Communication, Decision
+                Making, Adaptability
+              </dd>
+            </div>
+            <div class="skills__row">
+              <dt>Tools &amp; Platforms</dt>
+              <dd>Git, GitHub, Postman, Linux, Docker</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="resume-section" aria-labelledby="education-heading">
+          <h2 id="education-heading">Education</h2>
+          <article class="entry">
+            <header class="entry__header">
+              <div class="entry__title-group">
+                <h3 class="entry__title">
+                  Jharkhand Rai University — Ranchi
+                </h3>
+                <p class="entry__org">
+                  <span class="entry__org-name"
+                    >B.Tech in Computer Science and Engineering</span
+                  >
+                  <span class="entry__sep" aria-hidden="true">·</span>
+                  <span>Ranchi, Jharkhand</span>
+                  <span class="entry__sep" aria-hidden="true">·</span>
+                  <span>CGPA: <strong>8.5</strong></span>
+                </p>
+              </div>
+              <p class="entry__date">
+                <time datetime="2024-09">Sep 2024</time> –
+                <time datetime="2028-09">Sep 2028</time>
+              </p>
+            </header>
+          </article>
+        </section>
+
+        <footer class="resume__footer">
+          <p>
+            Prefer a file?
+            <a
+              href="/files/ankit-resume.pdf"
+              download="ankit-bhagat-resume.pdf"
+              >Download the PDF résumé</a
+            >.
+          </p>
+          <a class="back-to-top" href="#top">
+            Back to top
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-arrow-up" />
+            </svg>
+          </a>
+        </footer>
+      </article>
+    </main>
   </body>
 </html>
